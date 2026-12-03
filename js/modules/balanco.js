@@ -108,11 +108,11 @@
  const PNAME_EN={'Soja em grão':'Soybeans','Farelo de soja':'Soybean meal','Óleo de soja':'Soybean oil','Milho':'Corn'};
  const pname=p=>t(p,PNAME_EN[p]||p);
  const fileTag=()=>(product+'_'+year).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\W+/g,'_');
- function srcTxt(){return t('Fonte: Conab, 1º levantamento 2026/27 ('+dShort(official.published)+'), planilha ','Source: Conab, 1st survey 2026/27 ('+dShort(official.published)+'), sheet ')+(official.sourceSheet[product]||'')+t('. Agrinvest: cenário próprio, não altera a Conab.','. Agrinvest: own scenario, Conab data unchanged.');}
+ function srcTxt(){return t('Fonte: Conab, 2º levantamento 2026/27 ('+dShort(official.published)+'), referência ','Source: Conab, 2nd survey 2026/27 ('+dShort(official.published)+'), reference ')+(official.sourceSheet[product]||'')+t('. Agrinvest: cenário próprio, não altera a Conab.','. Agrinvest: own scenario, Conab data unchanged.');}
  function srcFooter(){
-  return '<b>'+clean(t('Fonte oficial:','Official source:'))+'</b> '+clean(t('Conab, 1º levantamento 2026/27','Conab, 1st survey 2026/27'))+' ('+clean(dShort(official.published))+'), '+clean(t('planilhas','sheets'))+' <span data-noi18n>Suprimento</span> '+clean(t('e','and'))+' <span data-noi18n>Suprimento - Soja</span>; '+clean(t('tabela em mil t, gráficos em Mi t.','table in kt, charts in Mmt.'))+
+  return '<b>'+clean(t('Fonte oficial:','Official source:'))+'</b> '+clean(t('Conab, 2º levantamento 2026/27','Conab, 2nd survey 2026/27'))+' ('+clean(dShort(official.published))+'), '+clean(t('tabelas 13 e 15 do boletim PDF','tables 13 and 15 of the PDF report'))+'; '+clean(t('tabela em mil t, gráficos em Mi t.','table in kt, charts in Mmt.'))+
    ' <a href="'+clean(official.url)+'" target="_blank" rel="noopener">'+clean(t('Consultar tabela oficial','Open official table'))+'</a>. '+
-   clean(t('A edição do cenário Agrinvest não altera os dados Conab.','Editing the Agrinvest scenario does not change Conab data.'))+' '+
+   clean(t('Dados 2025/26–2026/27 arredondados a 0,1 mil t; sementes de soja mantidas de outubro e esmagamento derivado do consumo. Histórico anterior preservado. XLSX de novembro pendente de conferência. A edição do cenário Agrinvest não altera os dados Conab.','2025/26–2026/27 data rounded to 0.1 kt; soybean seed use retained from October and crush derived from consumption. Earlier history preserved. November XLSX pending verification. Editing the Agrinvest scenario does not change Conab data.'))+' '+
    '<b>'+clean(t('Milho:','Corn:'))+'</b> '+clean(t('ano comercial fevereiro a janeiro;','commercial year February to January;'))+' <b>'+clean(t('soja:','soybeans:'))+'</b> '+clean(t('estoque de passagem em dezembro.','ending stocks in December.'));
  }
  function kpi(label,officialValue,agValue,unit,prevValue,prevY){
@@ -263,7 +263,7 @@
   const read=t('Estoque final de '+fmt2M(curE)+' Mi t em '+year+', '+pos+'. Estoque/demanda em '+format(curS,1)+'%'+(avg!=null?', contra média de '+format(avg,1)+'% nas safras anteriores da série.':'.'),
                'Ending stocks of '+fmt2M(curE)+' Mmt in '+year+', '+pos+'. Stocks/use at '+format(curS,1)+'%'+(avg!=null?', against an average of '+format(avg,1)+'% in the earlier crop years of the series.':'.'));
   return '<article class="bal-card bal29-card" id="bal29-serie"><div class="bal26-ch"><div><h2>'+clean(t('Balanço histórico','Historical balance'))+' · '+clean(pname(product))+'</h2><div class="bal-desc">'+
-    clean(t('Conab, safras '+all[0]+' a '+all[all.length-1]+' no 1º levantamento 2026/27 · mil t, salvo indicação · coluna destacada: safra selecionada no filtro','Conab, crop years '+all[0]+' to '+all[all.length-1]+' in the 1st survey 2026/27 · kt unless stated · highlighted column: crop year chosen in the filter'))+'</div></div>'+
+    clean(t('Conab, safras '+all[0]+' a '+all[all.length-1]+' no 2º levantamento 2026/27 · mil t, salvo indicação · coluna destacada: safra selecionada no filtro','Conab, crop years '+all[0]+' to '+all[all.length-1]+' in the 2nd survey 2026/27 · kt unless stated · highlighted column: crop year chosen in the filter'))+'</div></div>'+
     '<div class="bal29-acts" data-noexport><button type="button" class="bal-btn" data-bal-action="xlsx">Excel</button><button type="button" class="bal-btn" data-bal-action="csv-serie">CSV</button><button type="button" class="bal-btn bal26-png" data-bal-action="png-serie">PNG 3×</button></div></div>'+
     '<p class="bal26-read">'+clean(read)+'</p><div class="bal-table-scroll"><table class="bal29-table"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div></article>'+
     '<div class="bal29-charts">'+
@@ -314,7 +314,7 @@
   prods.forEach(p=>years(official.tables[p]).forEach(y=>{const TB=official.tables[p][y],inp=inputs[path(p,y)]||{};
    ['begin','production','imports','supply','seeds','process','domestic','exports','use','end'].forEach(k=>{if(!has(TB,k))return;const ag=has(inp,k)?inp[k]:null;long.push([p,y,COMP_PT[k],+TB[k].toFixed(3),ag,ag==null?null:+(ag-TB[k]).toFixed(3)]);});}));
   sheets.push({name:'O&D formato longo',rows:long,widths:[16,10,20,15,17,26],fmt:{3:'n1',4:'n1',5:'n1'}});
-  sheets.push({name:'Fonte',rows:[['Campo','Valor'],['Fonte oficial',official.source||''],['Publicado em',official.published||''],['Unidade','mil t'],['Agrinvest','cenário próprio editado na plataforma; não altera a Conab'],['Arquivo',typeof BUILD!=='undefined'?'BRZ SAFRA '+BUILD:'BRZ SAFRA']],widths:[18,90],fmt:{},filter:false});
+  sheets.push({name:'Fonte',rows:[['Campo','Valor'],['Fonte oficial',official.source||''],['Publicado em',official.published||''],['Unidade','mil t'],['Notas',official.notes||''],['Agrinvest','cenário próprio editado na plataforma; não altera a Conab'],['Arquivo',typeof BUILD!=='undefined'?'BRZ SAFRA '+BUILD:'BRZ SAFRA']],widths:[18,90],fmt:{},filter:false});
   window.BRZXLSX.download('BRZ_Oferta_Demanda_Conab_'+(official.published||'')+'.xlsx',sheets);
  }
  /* simulador */
@@ -339,7 +339,7 @@
     '<input type="text" inputmode="decimal" class="bal29-abs" value="'+clean(fmt2M(sv))+'" data-sim-a="'+k+'" aria-label="'+clean(t(pt,e))+' Mi t">'+
     '<b class="bal29-dd" data-sim-d="'+k+'"></b></div>';}).join('');
   return '<div class="bal29-sim"><article class="bal-card bal29-card" id="bal29-simcard"><div class="bal26-ch"><div><h2>'+clean(t('Simulador de balanço','Balance simulator'))+' · '+clean(pname(product))+' · '+clean(year)+'</h2>'+
-    '<div class="bal-desc">'+clean(t('Base Conab, 1º levantamento. Mova cada componente em % ou digite o valor em Mi t; oferta, demanda e estoque final recalculam na hora.','Conab base, 1st survey. Move each item in % or type the value in Mmt; supply, use and ending stocks update instantly.'))+'</div></div>'+
+    '<div class="bal-desc">'+clean(t('Base Conab, 2º levantamento. Mova cada componente em % ou digite o valor em Mi t; oferta, demanda e estoque final recalculam na hora.','Conab base, 2nd survey. Move each item in % or type the value in Mmt; supply, use and ending stocks update instantly.'))+'</div></div>'+
     '<div class="bal29-acts" data-noexport><button type="button" class="bal-btn" data-bal-sim="reset">'+clean(t('Zerar','Reset'))+'</button><button type="button" class="bal-btn bal-btn-primary" data-bal-sim="apply">'+clean(t('Levar para o cenário Agrinvest','Send to Agrinvest scenario'))+'</button><button type="button" class="bal-btn bal26-png" data-bal-sim="png">PNG 3×</button></div></div>'+
     '<div class="bal29-dhead"><span>'+clean(t('Componente','Item'))+'</span><span>Conab · '+clean(t('Mi t','Mmt'))+'</span><span>'+clean(t('ajuste','adjustment'))+'</span><span>%</span><span>'+clean(t('simulado · Mi t','simulated · Mmt'))+'</span><span>Δ '+clean(t('Mi t','Mmt'))+'</span></div>'+rows+
     '<div class="bal29-out" id="bal29-out"></div></article>'+
@@ -410,7 +410,7 @@
   const be=root.querySelector('[data-bal-action="export"]');if(be)be.textContent=t('Exportar HTML','Export HTML');
   const eb=root.querySelector('.bal-eyebrow');if(eb)eb.innerHTML=clean(t('AGRINVEST INTELIGÊNCIA','AGRINVEST INTELLIGENCE'))+' <span aria-hidden="true">/</span> '+clean(t('BRASIL · CONAB','BRAZIL · CONAB'));
   root.querySelectorAll('.bal-filters label').forEach((lb,i)=>{const n=lb.firstChild;if(n&&n.nodeType===3)n.nodeValue=(i===0?t('Produto','Product'):t('Safra','Crop year'))+' ';});
-  const ao=document.getElementById('bal-asof');if(ao)ao.textContent='Conab · '+t('1º levantamento','1st survey')+' · '+dShort(official.published);
+  const ao=document.getElementById('bal-asof');if(ao)ao.textContent='Conab · '+t('2º levantamento','2nd survey')+' · '+dShort(official.published);
   const bpg=root.querySelector('.bal-top [data-bal-action="png"]');if(bpg)bpg.title=t('Exportar a leitura do balanço (PNG 3×)','Export the balance reading (PNG 3×)');
   const bsrc=root.querySelector('.bal-source');if(bsrc)bsrc.innerHTML=srcFooter();
   const ep=root.querySelector('.bal-top .bal-export-pair');if(ep&&!ep.querySelector('[data-bal-action="xlsx"]')){const bx=document.createElement('button');bx.type='button';bx.className='bal-btn';bx.dataset.balAction='xlsx';bx.textContent='Excel';bx.title=t('Balanço de todos os produtos em Excel','All products balance in Excel');ep.appendChild(bx);}
