@@ -415,7 +415,7 @@ try{
     <div class="bal-toolbar">
       <div class="bal-toolbar-head"><div><strong class="bal-toolbar-title">Configuração do balanço</strong><span class="bal-toolbar-caption">Selecione a commodity e o ano-safra</span></div><div class="bal-toolbar-key"><span class="bal-key-official">CONAB · oficial</span><span class="bal-key-private">AGRINVEST · editável</span></div></div>
       <div class="bal-toolbar-controls"><div class="bal-switch" role="tablist" aria-label="Produto"><button data-bal-crop="soja" role="tab" class="on">Soja &amp; derivados</button><button data-bal-crop="milho" role="tab">Milho</button></div>
-      <div class="bal-filters"><label>Produto <select id="bal-product"></select></label><label>Safra <select id="bal-season"></select></label><div class="bal-asof" id="bal-asof">Conab · 1º levantamento · 15/10/2026</div></div></div>
+      <div class="bal-filters"><label>Produto <select id="bal-product"></select></label><label>Safra <select id="bal-season"></select></label><div class="bal-asof" id="bal-asof">Conab · 2º levantamento · 13/11/2026</div></div></div>
     </div>
     <div id="bal-content" aria-live="polite"></div>
     <div class="bal-source"><b>Fonte oficial:</b> Conab, 1º Levantamento 2026/27 (15/10/2026), abas Suprimento e Suprimento - Soja; unidades: mil toneladas. <a href="https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-graos/boletim-da-safra-de-graos" target="_blank" rel="noopener">Consultar tabela oficial</a>. Os dados da Conab não são alterados pela edição de estimativas Agrinvest. O progresso semanal pertence a outra base, atualizada até 31/10/2026. <b>Milho:</b> balanço comercial fevereiro–janeiro; <b>soja:</b> ano de referência do balanço, estoques em dezembro.</div>
@@ -454,7 +454,7 @@ try{
       <div class="db-note">Edite as células, use “+ semana” para a leitura nova da Conab e clique em “Aplicar edições” para recalcular todos os gráficos. A Base aceita datas diárias; nas comparações, o sistema mantém a leitura mais recente de cada semana e considera o sábado como fechamento. O eixo continua exibido em meses.</div>
     </div>
     <div class="base-pane" id="pane-est" style="display:none">
-      <div class="db-tools"><button id="est-sync" class="primary">Aplicar estimativas</button><span class="meta">Produção da safra corrente (mil t) por cultura e UF; numerador da interpolação de volume. Fonte atual: Conab out/26 (1º levantamento).</span></div>
+      <div class="db-tools"><button id="est-sync" class="primary">Aplicar estimativas</button><span class="meta">Produção da safra corrente (mil t) por cultura e UF; numerador da interpolação de volume. Fonte atual: Conab nov/26 (2º levantamento).</span></div>
       <div id="est-wrap" class="est-grid"></div>
     </div>
     <div class="base-pane" id="pane-notas" style="display:none">
