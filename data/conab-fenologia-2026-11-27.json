@@ -1,0 +1,88 @@
+{
+  "fonte": "CONAB — Fenologia das Lavouras, semana de 21 a 27/11/2026 (planilha oficial fornecida)",
+  "semana_inicio": "2026-11-21",
+  "semana_fim": "2026-11-27",
+  "publicado": "2026-12-01",
+  "unidade": "porcentagem da área semeada (distribuição fenológica ponderada)",
+  "observacao": "Cobertura de UFs por cultura conforme planilha. Percentuais da área semeada nacional conforme progresso de safra. Pequenas diferenças de arredondamento nas distribuições originais.",
+  "culturas": {
+    "Algodão": {
+      "safra": "2026/27",
+      "plantio_pct": 0.7861,
+      "cobertura_area_pct": 26,
+      "distribuicao": {
+        "emergencia": 94.4247,
+        "vegetativo": 5.5753,
+        "floracao": 0,
+        "formacao_de_macas": 0,
+        "maturacao": 0,
+        "colheita": 0
+      }
+    },
+    "Arroz": {
+      "safra": "2026/27",
+      "plantio_pct": 80.3878,
+      "cobertura_area_pct": 90,
+      "distribuicao": {
+        "emergencia": 10.0634,
+        "vegetativo": 88.5037,
+        "floracao": 0.5607,
+        "enchimento": 0.21,
+        "maturacao": 0.1803,
+        "colheita": 0.482
+      }
+    },
+    "Feijão 1ª": {
+      "safra": "2026/27",
+      "plantio_pct": 61.3548,
+      "cobertura_area_pct": 70,
+      "distribuicao": {
+        "emergencia": 7.299,
+        "vegetativo": 55.1101,
+        "floracao": 17.991,
+        "enchimento": 9.2488,
+        "maturacao": 0.6653,
+        "colheita": 9.6858
+      }
+    },
+    "Milho 1ª": {
+      "safra": "2026/27",
+      "plantio_pct": 69.4197,
+      "cobertura_area_pct": 84,
+      "distribuicao": {
+        "emergencia": 8.8266,
+        "vegetativo": 68.2106,
+        "floracao": 16.9615,
+        "enchimento": 6.0012,
+        "maturacao": 0,
+        "colheita": 0
+      }
+    },
+    "Soja": {
+      "safra": "2026/27",
+      "plantio_pct": 89.4979,
+      "cobertura_area_pct": 98,
+      "distribuicao": {
+        "emergencia": 9.2565,
+        "vegetativo": 70.9113,
+        "floracao": 13.4331,
+        "enchimento": 6.3991,
+        "maturacao": 0,
+        "colheita": 0
+      }
+    },
+    "Trigo": {
+      "safra": "2026",
+      "plantio_pct": 100,
+      "cobertura_area_pct": 99.6,
+      "distribuicao": {
+        "emergencia": 0,
+        "vegetativo": 0,
+        "floracao": 0,
+        "enchimento": 0,
+        "maturacao": 2.9977,
+        "colheita": 97.0023
+      }
+    }
+  }
+}
